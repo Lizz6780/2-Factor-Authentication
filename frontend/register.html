@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>2FA Register</title>
+  <style>
+    body {
+      font-family: Arial;
+      background: #0f172a;
+      color: white;
+      text-align: center;
+      padding-top: 50px;
+    }
+    input, button {
+      padding: 10px;
+      margin: 8px;
+      width: 250px;
+    }
+    img {
+      margin-top: 20px;
+      border: 4px solid white;
+      padding: 10px;
+      background: white;
+    }
+  </style>
+</head>
+
+<body>
+
+<h2>🔐 Register for 2FA</h2>
+
+<input id="username" placeholder="Username"><br>
+<input id="password" type="password" placeholder="Password"><br>
+
+<button onclick="register()">Register</button>
+
+<div id="result"></div>
+
+<script>
+async function register() {
+  const res = await fetch("http://localhost:5000/register", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      username: username.value,
+      password: password.value
+    })
+  });
+
+  const data = await res.json();
+
+  if (data.qr) {
+    document.getElementById("result").innerHTML = `
+      <h3>Scan this QR in Google Authenticator</h3>
+      <img src="${data.qr}" />
+      <p>Then proceed to login</p>
+    `;
+  } else {
+    alert("Registration failed");
+  }
+}
+</script>
+
+</body>
+</html>
